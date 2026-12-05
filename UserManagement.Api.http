@@ -1,0 +1,36 @@
+@baseurl = http://localhost:5063
+
+GET {{baseurl}}/user
+Accept: application/json
+
+###
+GET {{baseurl}}/user/1
+Accept: application/json
+
+###
+Post {{baseurl}}/user
+Content-Type: application/json
+
+{
+    "Name":"Shruti",
+    "Gender":"Female",
+    "Age":37,
+    "Email":"shurit@gmail.com"
+}
+
+###
+Delete {{baseurl}}/user?id=4
+
+###
+PUT  {{baseurl}}/user/3
+Content-Type: application/json
+
+{
+    "Name":"Shruti",
+    "Gender":"Female",
+    "Age":37,
+    "Email":"shurti@gmail.com"
+}
+
+###
+GET {{baseurl}}/user/throwexception
