@@ -1,4 +1,6 @@
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +23,26 @@ Users.Add(2, new User
 });
 
 builder.Services.AddSingleton(Users);
+builder.Services.AddSingleton<TokenService>();
+
 builder.Services.AddControllers();
+
+
+builder.Services.AddAuthentication("Bearer").AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateAudience=true,
+        ValidateIssuer=true,
+        ValidateIssuerSigningKey=true,
+        ValidateLifetime=true,
+        ValidAudience=builder.Configuration["JWT:Audience"],
+        ValidIssuer = builder.Configuration["JWT:Issuer"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:key"]))
+    };
+});
+
+builder.Services.AddAuthorization();
 
 builder.Services.AddOpenApi();
 
@@ -64,6 +85,7 @@ app.Use(async (Context, Next) =>
     Console.WriteLine("Response Status Code: " + Context.Response.StatusCode);
 
 });
+app.UseMiddleware<RequestCountMiddleware>();
 
 
 // Configure the HTTP request pipeline.

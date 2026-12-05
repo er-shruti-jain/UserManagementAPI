@@ -34,3 +34,15 @@ Content-Type: application/json
 
 ###
 GET {{baseurl}}/user/throwexception
+
+###
+Get {{baseurl}}/user/getToken?email=philip@gmail.com
+
+
+###
+GET {{baseurl}}/user/myaccount
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwaGlsaXBAZ21haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImp0aSI6ImIyMDJhYjQ1LWE3YmQtNGZiYi1iODQ4LWIzZTIyMzMyYTk5ZiIsImV4cCI6MTc5NjQ1MDY1OSwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMSIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDEifQ.-mw0754cmJF3L9ZxUsBHkgL4kCmltgdLuOCxgKLBacI
+Accept: application/json
+
+###
+GET {{baseurl}}/user/request-count

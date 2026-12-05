@@ -1,3 +1,6 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -6,9 +9,11 @@ using Microsoft.AspNetCore.Mvc;
 public class UserController : ControllerBase
 {
     Dictionary<int, User> _users;
-    public UserController(Dictionary<int, User> users)
+    TokenService tokenService;
+    public UserController(Dictionary<int, User> users, TokenService _tokenservice)
     {
         _users = users;
+        tokenService = _tokenservice;
     }
 
     [HttpGet]
@@ -71,11 +76,32 @@ public class UserController : ControllerBase
         return Ok("updated Successfully.");
     }
 
-[HttpGet("throwexception")]
+    [HttpGet("throwexception")]
     public ActionResult throwexception()
     {
         throw new Exception("This is a test exception");
-        
+
     }
+
+    [Authorize]
+    [HttpGet("MyAccount")]
+    public ActionResult MyAccount()
+    {
+        var email =HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;;
+        return Ok(new { message = $"Welcome {email}" });
+    }
+
+    [HttpGet("gettoken")]
+    public ActionResult getToken(string email)
+    {
+        var token = tokenService.generateToken(email);
+        return Ok(new { AccessToken = token });
+    }
+
+[HttpGet("request-count")]
+public IActionResult GetRequestCount()
+{
+    return Ok(RequestCountMiddleware.RequestCount);
+}
 
 }
